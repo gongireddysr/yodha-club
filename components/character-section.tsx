@@ -13,10 +13,10 @@ export function CharacterSection({ character }: { character: Character }) {
   return (
     <section
       id={character.id}
-      className="flex min-h-svh snap-start items-center px-5 py-10"
+      className="flex items-center px-5 py-8 md:py-10"
       aria-labelledby={`${character.id}-heading`}
     >
-      <div className="mx-auto grid w-full max-w-5xl items-center gap-6 md:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-5xl items-center gap-5 md:grid-cols-2 md:gap-8">
         <div
           className={`relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl border ${accent.border} bg-ink`}
         >
@@ -27,10 +27,10 @@ export function CharacterSection({ character }: { character: Character }) {
               width={character.imageWidth}
               height={character.imageHeight}
               sizes="(max-width: 768px) 90vw, 400px"
-              className="h-[44svh] w-full object-contain md:h-[70svh]"
+              className="h-[44svh] w-full object-contain md:h-[62svh]"
             />
           ) : (
-            <div className="flex h-[44svh] flex-col items-center justify-center gap-2 md:h-[70svh]">
+            <div className="flex h-[44svh] flex-col items-center justify-center gap-2 md:h-[62svh]">
               <span className="font-display text-6xl text-gold">{character.number}</span>
               <span className="text-sm uppercase tracking-widest text-muted">
                 {character.name} preview coming soon
@@ -68,7 +68,7 @@ export function CharacterSection({ character }: { character: Character }) {
 
           <a
             href={`#join?yodha=${character.id}`}
-            className="mt-6 inline-flex min-h-11 items-center rounded-full bg-gold px-6 py-3 text-sm font-bold uppercase tracking-widest text-ink transition-colors hover:bg-gold-soft"
+            className="mt-5 inline-flex min-h-11 items-center rounded-full bg-gold px-6 py-3 text-sm font-bold uppercase tracking-widest text-ink transition-colors hover:bg-gold-soft"
           >
             I want {character.name}
           </a>

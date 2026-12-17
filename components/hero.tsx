@@ -5,7 +5,7 @@ export function Hero() {
   return (
     <section
       id="entrance"
-      className="flex min-h-svh snap-start flex-col items-center justify-center px-5 py-10 text-center"
+      className="flex min-h-[92svh] flex-col items-center justify-center px-5 py-8 text-center"
     >
       <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">
         Chapter 01
@@ -26,7 +26,7 @@ export function Hero() {
         Ancient stories. Anime energy. Heavyweight tees.
       </p>
 
-      <ul className="mt-8 grid w-full max-w-md grid-cols-3 gap-3" aria-label="Chapter 01 warriors">
+      <ul className="mt-6 grid w-full max-w-md grid-cols-3 gap-3" aria-label="Chapter 01 warriors">
         {characters.map((character) => (
           <li key={character.id}>
             <a
@@ -59,11 +59,11 @@ export function Hero() {
 
       <a
         href="#krishna"
-        className="mt-8 inline-flex min-h-11 items-center rounded-full bg-gold px-6 py-3 text-sm font-bold uppercase tracking-widest text-ink transition-colors hover:bg-gold-soft"
+        className="mt-6 inline-flex min-h-11 items-center rounded-full bg-gold px-6 py-3 text-sm font-bold uppercase tracking-widest text-ink transition-colors hover:bg-gold-soft"
       >
         Choose your Yodha
       </a>
-      <p className="mt-4 text-xs uppercase tracking-widest text-muted" aria-hidden="true">
+      <p className="mt-3 text-xs uppercase tracking-widest text-muted" aria-hidden="true">
         Scroll ↓
       </p>
     </section>

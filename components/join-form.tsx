@@ -33,7 +33,7 @@ export function JoinForm() {
   return (
     <section
       id="join"
-      className="flex min-h-svh snap-start items-center px-5 py-14 pb-28 md:pb-14"
+      className="flex items-center px-5 py-10 pb-24 md:py-12"
       aria-labelledby="join-heading"
     >
       <div className="mx-auto w-full max-w-md">
@@ -50,7 +50,7 @@ export function JoinForm() {
           Pick your Yodha. When the first drop opens, the club list hears first.
         </p>
 
-        <form className="mt-8 space-y-4" aria-describedby="join-status">
+        <form className="mt-6 space-y-4" aria-describedby="join-status">
           <div>
             <label htmlFor="join-yodha" className="mb-1 block text-sm font-semibold text-cream">
               Your Yodha
@@ -132,7 +132,7 @@ export function JoinForm() {
           </p>
         </form>
 
-        <footer className="mt-10 border-t border-gold/20 pt-5 text-center">
+        <footer className="mt-8 border-t border-gold/20 pt-4 text-center">
           <p className="font-display text-lg uppercase tracking-widest text-gold">Yodha Club</p>
           <p className="mt-1 text-xs uppercase tracking-widest text-muted">
             Chapter 01 · Choose your Yodha
