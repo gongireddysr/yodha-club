@@ -12,11 +12,11 @@ export function Hero() {
       </p>
       <Image
         src="/images/yodha-club-logo.webp"
-        alt="Yodha Club gold gada logo"
-        width={900}
-        height={900}
+        alt="Yodha Club logo with tilted gada"
+        width={1400}
+        height={630}
         priority
-        className="mt-4 h-44 w-44 object-contain sm:h-56 sm:w-56"
+        className="mt-4 h-auto w-full max-w-md object-contain sm:max-w-lg"
       />
       <h1 className="sr-only">Yodha Club — Chapter 01: Choose Your Yodha</h1>
       <p className="mt-2 max-w-md font-display text-2xl leading-snug text-cream sm:text-3xl">
