@@ -59,9 +59,9 @@ export const characters: Character[] = [
     tee: "White tee",
     accent: "saffron",
     image: "/images/narada-preview.webp",
-    imageAlt: "Narada design preview on a white tee: orange jacket, navy dhoti-style pants, veena carried on his back",
-    imageWidth: 708,
-    imageHeight: 1150,
+    imageAlt: "Narada final design: orange jacket, navy dhoti-style pants, veena on his back, golden mandala behind him",
+    imageWidth: 800,
+    imageHeight: 1600,
   },
 ];
 
