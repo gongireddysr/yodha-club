@@ -2,9 +2,9 @@ import Image from "next/image";
 import type { AccentToken, Character } from "@/data/characters";
 
 const accentClasses: Record<AccentToken, { text: string; border: string; panel: string }> = {
-  teal: { text: "text-teal", border: "border-teal/60", panel: "bg-teal/10" },
-  ember: { text: "text-ember", border: "border-ember/60", panel: "bg-ember/10" },
-  saffron: { text: "text-saffron", border: "border-saffron/60", panel: "bg-saffron/10" },
+  teal: { text: "text-teal", border: "border-teal/60", panel: "bg-gradient-to-b from-teal/35 via-teal/10 to-black" },
+  ember: { text: "text-ember", border: "border-ember/60", panel: "bg-gradient-to-b from-ember/40 via-ember/10 to-black" },
+  saffron: { text: "text-saffron", border: "border-saffron/60", panel: "bg-gradient-to-b from-saffron/35 via-saffron/10 to-black" },
 };
 
 export function CharacterSection({ character }: { character: Character }) {
@@ -16,7 +16,9 @@ export function CharacterSection({ character }: { character: Character }) {
       className="flex items-center px-5 py-8 md:py-10"
       aria-labelledby={`${character.id}-heading`}
     >
-      <div className="mx-auto grid w-full max-w-5xl items-center gap-5 md:grid-cols-2 md:gap-8">
+      <div
+        className={`mx-auto grid w-full max-w-5xl items-center gap-5 rounded-[2rem] border ${accent.border} ${accent.panel} p-5 shadow-2xl backdrop-blur-sm md:grid-cols-2 md:gap-8 md:p-8`}
+      >
         <div
           className={`relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl border ${accent.border} bg-ink`}
         >
