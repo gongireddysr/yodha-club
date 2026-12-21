@@ -16,7 +16,7 @@ export function Hero() {
         width={1400}
         height={630}
         priority
-        className="mt-4 h-auto w-full max-w-md object-contain sm:max-w-lg"
+        className="mt-4 h-auto w-full max-w-md object-contain mix-blend-screen [mask-image:radial-gradient(ellipse_72%_78%_at_center,black_58%,transparent_98%)] sm:max-w-lg"
       />
       <h1 className="sr-only">Yodha Club — Chapter 01: Choose Your Yodha</h1>
       <p className="mt-2 max-w-md font-display text-2xl leading-snug text-cream sm:text-3xl">
