@@ -7,17 +7,17 @@ export function Hero() {
       id="entrance"
       className="flex min-h-[92svh] flex-col items-center justify-center px-5 py-8 text-center"
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">
-        Chapter 01
-      </p>
       <Image
         src="/images/yodha-club-logo.webp"
         alt="Yodha Club logo with tilted gada"
         width={1400}
         height={630}
         priority
-        className="mt-4 h-auto w-full max-w-md object-contain mix-blend-screen [mask-image:radial-gradient(ellipse_72%_78%_at_center,black_58%,transparent_98%)] sm:max-w-lg"
+        className="h-auto w-full max-w-md object-contain mix-blend-screen [mask-image:radial-gradient(ellipse_72%_78%_at_center,black_58%,transparent_98%)] sm:max-w-lg"
       />
+      <p className="mt-1 translate-x-7 pl-[0.35em] text-xs font-semibold uppercase tracking-[0.35em] text-gold sm:translate-x-9">
+        Chapter 01
+      </p>
       <h1 className="sr-only">Yodha Club — Chapter 01: Choose Your Yodha</h1>
       <p className="mt-2 max-w-md font-display text-2xl leading-snug text-cream sm:text-3xl">
         Three warriors enter the modern world.
