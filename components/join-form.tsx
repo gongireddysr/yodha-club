@@ -5,7 +5,7 @@ import { characters, isCharacterId, type CharacterId } from "@/data/characters";
 
 const sizes = ["S", "M", "L", "XL", "XXL"] as const;
 const contactTypes = [
-  { value: "whatsapp", label: "WhatsApp number", placeholder: "+91 98765 43210" },
+  { value: "whatsapp", label: "WhatsApp number", placeholder: "98765 43210" },
   { value: "instagram", label: "Instagram username", placeholder: "@yourhandle" },
   { value: "email", label: "Email", placeholder: "you@example.com" },
 ] as const;
@@ -21,6 +21,8 @@ export function JoinForm() {
   const [contactType, setContactType] = useState<(typeof contactTypes)[number]["value"]>("whatsapp");
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [countryCode, setCountryCode] = useState<"+91" | "+1">("+91");
+  const [showSuccess, setShowSuccess] = useState(false);
 
   useEffect(() => {
     const applyHash = () => {
@@ -67,16 +69,41 @@ export function JoinForm() {
             setMessage("");
             const formElement = event.currentTarget;
             const form = new FormData(formElement);
+            const name = String(form.get("name") || "").trim();
+            const rawContact = String(form.get("contact") || "").trim();
+            const size = form.get("size");
+            if (!name || !rawContact || !selected || !size) {
+              setStatus("error");
+              setMessage("Please fill all fields: name, contact, Yodha and size.");
+              return;
+            }
+            let contactValue = rawContact;
+            if (contactType === "whatsapp") {
+              const digits = rawContact.replace(/\D/g, "");
+              const national = digits.startsWith(countryCode.slice(1)) && digits.length > 10 ? digits.slice(countryCode.length - 1) : digits;
+              if (national.length !== 10) {
+                setStatus("error");
+                setMessage(countryCode === "+91" ? "Enter a valid 10-digit India WhatsApp number." : "Enter a valid 10-digit USA WhatsApp number.");
+                return;
+              }
+              contactValue = `${countryCode}${national}`;
+            }
+            if (contactType === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rawContact)) {
+              setStatus("error"); setMessage("Enter a valid email address."); return;
+            }
+            if (contactType === "instagram" && !/^@?[A-Za-z0-9._]{1,30}$/.test(rawContact)) {
+              setStatus("error"); setMessage("Enter a valid Instagram username."); return;
+            }
             try {
               const response = await fetch("/api/join", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                  name: form.get("name"),
+                  name,
                   contactType,
-                  contactValue: form.get("contact"),
+                  contactValue,
                   characterId: selected,
-                  size: form.get("size"),
+                  size,
                   company: form.get("company"),
                 }),
               });
@@ -84,6 +111,7 @@ export function JoinForm() {
               if (!response.ok) throw new Error(result.error || "Could not save. Please try again.");
               setStatus("saved");
               setMessage("You are in. We will contact you for the first drop.");
+              setShowSuccess(true);
               formElement.reset();
             } catch (error) {
               setStatus("error");
@@ -146,6 +174,23 @@ export function JoinForm() {
             </select>
           </div>
 
+          {contactType === "whatsapp" && (
+            <div>
+              <label htmlFor="join-country" className="mb-1 block text-sm font-semibold text-cream">
+                Country code
+              </label>
+              <select
+                id="join-country"
+                value={countryCode}
+                onChange={(event) => setCountryCode(event.target.value as typeof countryCode)}
+                className={inputClass}
+              >
+                <option value="+91">India +91</option>
+                <option value="+1">USA +1</option>
+              </select>
+            </div>
+          )}
+
           <div>
             <label htmlFor="join-contact" className="mb-1 block text-sm font-semibold text-cream">
               {contactTypes.find((type) => type.value === contactType)?.label}
@@ -192,6 +237,25 @@ export function JoinForm() {
             the first drop.
           </p>
         </form>
+
+        {showSuccess && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-5" role="alertdialog" aria-modal="true" aria-labelledby="join-success-title">
+            <div className="w-full max-w-sm rounded-2xl border border-gold/40 bg-coal p-6 text-center shadow-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Yodha Club</p>
+              <h3 id="join-success-title" className="mt-3 font-display text-3xl uppercase text-cream">You are in</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                Your name is on the first-drop list. We will contact you when your Yodha opens.
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowSuccess(false)}
+                className="mt-5 min-h-11 w-full rounded-full bg-gold px-6 py-3 text-sm font-bold uppercase tracking-widest text-ink"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        )}
 
         <footer className="mt-8 border-t border-gold/20 pt-4 text-center">
           <p className="font-display text-lg uppercase tracking-widest text-gold">Yodha Club</p>
