@@ -1,3 +1,4 @@
+import { ChapterTwo } from "@/components/chapter-two";
 import { CharacterSection } from "@/components/character-section";
 import { Hero } from "@/components/hero";
 import { JoinForm } from "@/components/join-form";
@@ -11,6 +12,7 @@ export default function HomePage() {
       {characters.map((character) => (
         <CharacterSection key={character.id} character={character} />
       ))}
+      <ChapterTwo />
       <JoinForm />
       <StickyJoinBar />
     </main>
