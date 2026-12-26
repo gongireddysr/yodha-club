@@ -65,7 +65,8 @@ export function JoinForm() {
             event.preventDefault();
             setStatus("saving");
             setMessage("");
-            const form = new FormData(event.currentTarget);
+            const formElement = event.currentTarget;
+            const form = new FormData(formElement);
             try {
               const response = await fetch("/api/join", {
                 method: "POST",
@@ -83,7 +84,7 @@ export function JoinForm() {
               if (!response.ok) throw new Error(result.error || "Could not save. Please try again.");
               setStatus("saved");
               setMessage("You are in. We will contact you for the first drop.");
-              event.currentTarget.reset();
+              formElement.reset();
             } catch (error) {
               setStatus("error");
               setMessage(error instanceof Error ? error.message : "Could not save. Please try again.");
