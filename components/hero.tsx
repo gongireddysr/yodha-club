@@ -15,7 +15,7 @@ export function Hero() {
         priority
         className="h-auto w-full max-w-md object-contain mix-blend-screen [mask-image:radial-gradient(ellipse_72%_78%_at_center,black_58%,transparent_98%)] sm:max-w-lg"
       />
-      <p className="mt-1 translate-x-7 pl-[0.35em] text-xs font-semibold uppercase tracking-[0.35em] text-gold sm:translate-x-9">
+      <p className="mt-1 pl-[0.35em] text-xs font-semibold uppercase tracking-[0.35em] text-gold">
         Chapter 01
       </p>
       <h1 className="sr-only">Yodha Club — Chapter 01: Choose Your Yodha</h1>
